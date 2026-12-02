@@ -3,14 +3,15 @@ class Solution {
         int maxp=0;
         int cpmin=prices[0];
         for(int i=1;i<prices.length;i++){
+             int profit=prices[i]-cpmin;
             if(prices[i]<cpmin){
                 cpmin=prices[i];
             }
-            else{
-                int profit=prices[i]-cpmin;
-                maxp=Math.max(maxp,profit);
+            if(profit>maxp){
+               
+                maxp=profit;
             }
         }
-        return maxp;
+    return maxp;
     }
 }
