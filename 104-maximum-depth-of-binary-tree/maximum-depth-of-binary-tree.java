@@ -14,13 +14,8 @@
  * }
  */
 class Solution {
-    private int countNode(TreeNode root, int count){
-        if(root==null) return count;
-        int left=countNode(root.left,count+1);
-        int right=countNode(root.right,count+1);
-        return Math.max(left,right);
-    }
     public int maxDepth(TreeNode root) {
-        return countNode(root,0);
+       if(root==null) return 0;
+       return 1+Math.max(maxDepth(root.left),maxDepth(root.right));
     }
 }
