@@ -1,14 +1,15 @@
 class Solution {
-    private int helper(int i, int[] nums,int[] dp){
-        if(i>=nums.length) return 0;
-        if(dp[i]!=-1) return dp[i];
-        int take=nums[i]+helper(i+2,nums,dp);
-        int not_take=helper(i+1,nums,dp);
-        return dp[i]=Math.max(take,not_take);
-    }
     public int rob(int[] nums) {
         int[] dp=new int[nums.length];
+        if(nums.length==1) return nums[0];
         Arrays.fill(dp,-1);
-        return helper(0,nums,dp);
+        dp[0]=nums[0];
+        dp[1]=Math.max(nums[0],nums[1]);
+        for(int i=2;i<nums.length;i++){
+            int take=nums[i]+dp[i-2];
+            int not_take=dp[i-1];
+            dp[i]=Math.max(take,not_take);
+        }
+        return dp[nums.length-1];
     }
 }
