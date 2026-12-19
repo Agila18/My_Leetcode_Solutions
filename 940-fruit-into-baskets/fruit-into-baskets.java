@@ -5,7 +5,7 @@ class Solution {
         while(r<n){
             map.put(fruits[r],map.getOrDefault(fruits[r],0)+1);
             //Invalid
-            while(map.size()>2){
+            if(map.size()>2){
                 //Shrink from left
                 map.put(fruits[l],map.get(fruits[l])-1);
                 if(map.get(fruits[l])==0) map.remove(fruits[l]);
